@@ -1,0 +1,41 @@
+# Ventrix v6.0 — .gitignore
+
+# Entorno
+.env
+.installed
+
+# Dependencias
+/vendor/
+/node_modules/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Backups SQL
+*.sql.gz
+*.sql.bak
+/backups/
+
+# Logs
+*.log
+/error_log
+
+# Archivos temporales
+/tmp/
+/cache/*.tmp
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Uploads de usuario (si existen)
+/uploads/*
+!/uploads/.gitkeep
+
+# Dependencias de PHP (si se usa composer)
+composer.lock

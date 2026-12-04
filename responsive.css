@@ -1,0 +1,93 @@
+/* ============================================================
+   Ventrix — Sidebar Oculto por Defecto Universal (Laptops + Móviles)
+   ============================================================ */
+
+/* 1. Definición Base del Sidebar (Oculto por defecto con -100%) */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--border-glow);
+  transform: translateX(-100%) !important; /* Oculto por defecto en TODAS las pantallas */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Estado ABIERTO (se aplica a cualquier pantalla al presionar el botón) */
+.sidebar.open {
+  transform: translateX(0) !important; /* Desliza y muestra el menú */
+}
+
+/* 2. Área del Contenido Principal (Ocupa 100% por defecto) */
+.main-content {
+  margin-left: 0 !important; /* Sin espacio lateral por defecto */
+  padding-top: 65px !important; /* Espacio para el botón flotante */
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* En laptops y monitores grandes (> 1024px), si abres el menú, desplaza el contenido */
+@media (min-width: 1025px) {
+  body.sidebar-is-open .main-content {
+    margin-left: 260px !important; /* Empuja el contenido hacia la derecha */
+  }
+}
+
+/* 3. Botón Flotante de Menú (Siempre visible en la esquina superior izquierda) */
+.sidebar-toggle {
+  display: flex !important;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-glow);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: var(--shadow-lg);
+}
+
+.sidebar-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Animación del icono a "X" cuando el menú se abre */
+.sidebar-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.sidebar-toggle.active span:nth-child(2) { opacity: 0; }
+.sidebar-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* 4. Fondo Oscuro / Overlay para Pantallas Táctiles / Móviles */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.show {
+  display: block;
+  opacity: 1;
+}

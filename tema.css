@@ -1,0 +1,122 @@
+/* ============================================================
+   Ventrix v7.0 — Tema Claro/Oscuro (Glassmorphism)
+   Variables CSS que cambian al añadir class="tema-claro" al body
+   ============================================================ */
+
+/* Tema OSCURO (default) — Futurista neón */
+:root {
+  --bg-primary: #0a0a14;
+  --bg-secondary: rgba(18, 18, 40, 0.8);
+  --bg-card: rgba(25, 25, 55, 0.6);
+  --text-primary: #e8eaf0;
+  --text-secondary: #9498b0;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --accent: #7c6ff7;
+  --accent2: #5eead4;
+  --green: #4ade80;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --purple: #a78bfa;
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --table-stripe: rgba(255, 255, 255, 0.015);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Tema CLARO — Suave y profesional */
+body.tema-claro {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: rgba(255, 255, 255, 0.75);
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --text-primary: #1a1a2e;
+  --text-secondary: #5a5d78;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --accent: #6c5ce7;
+  --accent2: #00b894;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --yellow: #f39c12;
+  --purple: #8e44ad;
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --table-stripe: rgba(0, 0, 0, 0.02);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Aplicar variables al contenido */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.tarjeta, .modal-box, .stat-card, .cart-list, .totals-box,
+.payment-card, .contenedor > div, #shortcuts-help {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.table-wrap table th {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.table-wrap table td {
+  border-color: var(--border-color);
+}
+
+.table-wrap table tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+.form-control, .inp-t, .cart-qty, .sql-area, .calc-screen {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+.form-control:focus, .inp-t:focus, .cart-qty:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 111, 247, 0.2);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+}
+
+.stat-label {
+  color: var(--text-secondary);
+}
+
+.chart-box {
+  background: var(--bg-card);
+}
+
+/* Toggle button */
+.tema-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.tema-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(124, 111, 247, 0.3);
+}
